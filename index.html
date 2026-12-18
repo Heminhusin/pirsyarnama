@@ -615,7 +615,7 @@ function infoV(){
  <label class="f" for="m_subject">وانە</label><div class="inrow"><input class="in" id="m_subject" data-m="subject" value="${esc(m.subject)}"><button class="eye ${h.subject?'off':''}" data-a="hideF" data-id="subject">${h.subject?IC.eyeoff:IC.eye}</button></div>
  ${fld('term','کۆرس / وەرز','')}${fld('year','ساڵی خوێندن','')}${fld('date','بەروار','نموونە: ٢٠٢٦/١٢/٢٠')}${fld('time','ماوە','نموونە: ٢ کاتژمێر')}${fld('total','نمرەی گشتی','','n')}
  ${fld('ministry','حکومەت / وەزارەت','')}${fld('teacher','ناوی مامۆستا','یان بەتاڵ بهێڵە')}
- <label class="f">ناونیشانی مامۆستا لەسەر ورەقە</label><div class="chips">${['مامۆستا','مامۆستای وانە','خاتوو مامۆستا','ڕاگر','دەستەی وانە'].map(r=>`<button class="chip ${m.role===r?'on':''}" data-a="role" data-id="${r}">${r}</button>`).join('')}</div>
+ <label class="f">ناونیشانی مامۆستا لەسەر ورەقە</label><div class="chips">${['مامۆستا','مامۆستای وانە','ڕاگر','دەستەی وانە'].map(r=>`<button class="chip ${m.role===r?'on':''}" data-a="role" data-id="${r}">${r}</button>`).join('')}</div>
  <label class="f" for="m_closing">دەستەواژەی کۆتایی</label><div class="inrow"><input class="in" id="m_closing" data-m="closing" value="${esc(m.closing)}"><button class="eye ${h.closing?'off':''}" data-a="hideF" data-id="closing">${h.closing?IC.eyeoff:IC.eye}</button></div></div>
  <div class="card">${tog('stline','هێڵی ناوی قوتابی','هێڵی نووسینی ناو لەسەر ورەقە',m)}${tog('sectLine','هێڵی لق','',m)}${tog('seatLine','ژمارەی دانیشتن','',m)}</div>
  <div class="card"><h2 class="t">لۆگۆی قوتابخانە</h2><p class="muted" style="margin:0 0 8px">ئارەزوومەندانە · لە سەرەوەی ورەقە دەردەکەوێت</p><div class="row">${m.logo?`<img class="logo-prev" src="${m.logo}" alt="">`:''}<label class="btn sm" for="logoIn">${IC.img} ${m.logo?'گۆڕین':'زیادکردنی لۆگۆ'}</label><input id="logoIn" type="file" accept="image/*" hidden>${m.logo?'<button class="btn sm d" data-a="rmLogo">لابردن</button>':''}</div></div>
@@ -712,7 +712,7 @@ async function renderPreview(){
 function fitZoom(){ const a=$('#pvArea'),b=$('#pages'); if(!a||!b)return; const w=a.clientWidth-16, pw=210*MM; const z=Math.min(1.4,w/pw); b.style.zoom=z; ui.zoom=z }
 window.addEventListener('resize',()=>{ if(ui.view==='preview')fitZoom() });
 function doPrint(){
- const pa=$('#printArea'); pa.innerHTML=ui.pagesHTML||''; const nb=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.PrintBridge; if(nb){ nb.print().catch(()=>toast('چاپ نەکرا')); setTimeout(()=>{pa.innerHTML=''},4000); return } try{ window.print() }catch(e){ toast('چاپ لێرە ناکرێت. فایلەکە لە Chrome بکەرەوە.') }
+ const pa=$('#printArea'); pa.innerHTML=ui.pagesHTML||''; const nb=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.PrintBridge; if(nb){ setTimeout(()=>{nb.print().catch(()=>toast('چاپ نەکرا'))},250); return } try{ window.print() }catch(e){ toast('چاپ لێرە ناکرێت. فایلەکە لە Chrome بکەرەوە.') }
  setTimeout(()=>{pa.innerHTML=''},1500);
 }
 /* ===== actions ===== */
